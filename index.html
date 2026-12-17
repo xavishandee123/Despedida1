@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PARA JIROMY-DE XAVI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset global para evitar desplazamientos no deseados */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            color: #f8fafc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Canvas de partículas luminosas en el fondo negro */
+        #bg-particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+            background: #000000;
+        }
+
+        /* Capa de corazones y figuras flotantes sutiles en todas las pantallas */
+        #floating-farewell-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .farewell-float-item {
+            position: absolute;
+            bottom: -10%;
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation-name: farewellDriftUp;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes farewellDriftUp {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(var(--start-rot, -6deg)) scale(var(--item-scale, 1));
+                opacity: 0;
+            }
+            14% {
+                opacity: var(--max-opacity, 0.28);
+            }
+            50% {
+                transform: translate3d(var(--drift-x, 12px), -55vh, 0) rotate(var(--mid-rot, 6deg)) scale(var(--item-scale, 1));
+                opacity: var(--max-opacity, 0.28);
+            }
+            88% {
+                opacity: calc(var(--max-opacity, 0.28) * 0.7);
+            }
+            100% {
+                transform: translate3d(calc(var(--drift-x, 12px) * -0.45), -112vh, 0) rotate(var(--end-rot, -4deg)) scale(var(--item-scale, 1));
+                opacity: 0;
+            }
+        }
+
+        /* Capas de páginas */
+        .page-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .page-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+
+        .page-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Tipografía serif elegante */
+        .font-serif-final {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Tipografía ligada / caligráfica */
+        .font-script-linked {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Cursor parpadeante */
+        .typing-cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.15em;
+            background-color: #f472b6;
+            margin-left: 2px;
+            vertical-align: -0.18em;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(244, 114, 182, 0.9);
+            animation: blinkCursor 0.8s step-end infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Scroll suave */
+        .letter-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .letter-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .touch-btn {
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        /* Diseño visual de sobre/carta clásica */
+        .envelope-card {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(244, 114, 182, 0.14) 100%);
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            border-radius: 0.9rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .envelope-card:active {
+            transform: scale(0.95);
+        }
+
+        .envelope-card:hover {
+            border-color: rgba(244, 114, 182, 0.65);
+            box-shadow: 0 10px 24px rgba(244, 114, 182, 0.22);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 54%;
+            background: linear-gradient(180deg, rgba(244, 114, 182, 0.28) 0%, rgba(244, 114, 182, 0.08) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(244, 114, 182, 0.3);
+            pointer-events: none;
+        }
+
+        .envelope-folds {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top right, transparent 49.2%, rgba(244, 114, 182, 0.18) 50%, transparent 50.8%),
+                linear-gradient(to top left, transparent 49.2%, rgba(244, 114, 182, 0.18) 50%, transparent 50.8%);
+            pointer-events: none;
+        }
+
+        .envelope-seal {
+            position: relative;
+            z-index: 2;
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #f9a8d4, #db2777);
+            box-shadow: 0 2px 12px rgba(219, 39, 119, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        /* Corazones interactivos con forma real de corazón */
+        .heart-shape-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.22s ease, filter 0.22s ease;
+        }
+
+        .heart-shape-btn:hover {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 20px rgba(244, 114, 182, 0.65));
+        }
+
+        .heart-shape-btn:active {
+            transform: scale(0.93);
+        }
+
+        .heart-shape-svg {
+            display: block;
+            width: 92px;
+            height: 84px;
+            filter: drop-shadow(0 6px 18px rgba(219, 39, 119, 0.55));
+        }
+
+        .heart-shape-big-svg {
+            display: block;
+            width: 245px;
+            height: 220px;
+            filter: drop-shadow(0 12px 30px rgba(244, 114, 182, 0.6));
+        }
+
+        @keyframes heartTextReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .heart-reveal-anim {
+            animation: heartTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Corazón final con imagen.jpg ocupando todo el corazón sin recortarse */
+        .final-photo-heart-wrapper {
+            position: relative;
+            width: clamp(230px, 68vw, 290px);
+            aspect-ratio: 240 / 215;
+            margin: 0 auto;
+            filter: drop-shadow(0 12px 30px rgba(244, 114, 182, 0.52));
+        }
+
+        .final-photo-heart-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Ondas tipo nota de voz de WhatsApp */
+        .wa-wave-bar {
+            flex: 1;
+            min-width: 3px;
+            max-width: 5px;
+            border-radius: 9999px;
+            background: rgba(249, 168, 212, 0.32);
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .wa-wave-bar.active {
+            background: #f472b6;
+        }
+
+        /* Botón inicial de corazón pulsante */
+        .start-heart-btn {
+            background: radial-gradient(circle at 32% 28%, #ffe4f1, #f472b6 36%, #db2777 72%, #831843 100%);
+            box-shadow: 0 0 42px rgba(244, 114, 182, 0.72), 0 0 75px rgba(219, 39, 119, 0.35), 0 12px 30px rgba(0, 0, 0, 0.8);
+            animation: pulseHeartBtn 2s ease-in-out infinite;
+        }
+
+        .start-heart-icon-svg {
+            width: 34px;
+            height: 31px;
+            fill: #ffffff;
+            stroke: #ffffff;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+        }
+
+        @keyframes pulseHeartBtn {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 34px rgba(244, 114, 182, 0.6), 0 0 64px rgba(219, 39, 119, 0.28), 0 10px 28px rgba(0, 0, 0, 0.75);
+            }
+            50% {
+                transform: scale(1.07);
+                box-shadow: 0 0 50px rgba(244, 114, 182, 0.9), 0 0 88px rgba(236, 72, 153, 0.42), 0 14px 34px rgba(0, 0, 0, 0.85);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo negro puro con partículas luminosas y corazones flotantes en todas las pantallas -->
+    <canvas id="bg-particles"></canvas>
+    <div id="floating-farewell-layer" aria-hidden="true"></div>
+
+    <!-- Playlist secuencial de música de fondo y audio de nota de voz estilo WhatsApp -->
+    <script id="musica-folder-manifest" type="application/json">
+        {
+            "folder": "./",
+            "fallbackFolder": "musica/",
+            "loopPlaylist": true,
+            "tracks": [
+                "Morat_ DANNA - Idiota(MP3_320K).mp3",
+                "Morat_ Sebastián Yatra - Bajo La Mesa (Letra)(MP3_320K).mp3",
+                "Axel_ Kaay - Mi Corazón Es Tuyo (Cover Audio)(MP3_320K).mp3"
+            ],
+            "voiceNoteCandidates": [
+                "16-12-2026 19.51.m4a",
+                "16-12-2026%2019.51.m4a",
+                "nota_voz.mp3",
+                "nota_voz.m4a",
+                "nota_voz.ogg",
+                "nota_voz.wav",
+                "voz_jiromy.mp3",
+                "voz_jiromy.m4a"
+            ]
+        }
+    </script>
+    <audio id="bg-music-audio" src="Morat_ DANNA - Idiota(MP3_320K).mp3" preload="auto"></audio>
+    <audio id="whatsapp-voice-audio" preload="metadata"></audio>
+
+    <!-- Botón superior izquierdo de pantalla completa (solo visible cuando NO está en pantalla completa) -->
+    <div id="fullscreen-top-control" class="hidden fixed top-4 left-4 z-40">
+        <button
+            id="btn-enter-fullscreen"
+            type="button"
+            onclick="enterFullscreenMode()"
+            aria-label="Activar pantalla completa"
+            title="Pantalla completa"
+            class="touch-btn px-3 py-2 rounded-full bg-neutral-950/85 hover:bg-pink-500/20 active:scale-95 border border-pink-400/45 text-pink-100 text-xs font-medium backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.65)] flex items-center gap-1.5 transition-all"
+        >
+            <i data-lucide="maximize" class="w-3.5 h-3.5 text-pink-300"></i>
+            <span>Pantalla completa</span>
+        </button>
+    </div>
+
+    <!-- Controles superiores derechos de música (visibles solo después de la primera pantalla) -->
+    <div id="music-top-controls" class="hidden fixed top-4 right-4 z-40 flex items-center gap-2">
+        <button
+            id="btn-music-play"
+            type="button"
+            onclick="playBackgroundMusicManual()"
+            aria-label="Reproducir música de fondo"
+            title="Reproducir música"
+            class="touch-btn px-3 py-2 rounded-full bg-neutral-950/85 hover:bg-pink-500/20 active:scale-95 border border-pink-400/45 text-pink-100 text-xs font-medium backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.65)] flex items-center gap-1.5 transition-all"
+        >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-pink-300"></i>
+            <span>Música</span>
+        </button>
+        <button
+            id="btn-music-mute"
+            type="button"
+            onclick="muteBackgroundMusicManual()"
+            aria-label="Silenciar música de fondo"
+            title="Silenciar música"
+            class="touch-btn px-3 py-2 rounded-full bg-neutral-950/85 hover:bg-rose-500/20 active:scale-95 border border-pink-400/35 text-pink-200/85 text-xs font-medium backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.65)] flex items-center gap-1.5 transition-all"
+        >
+            <i data-lucide="volume-x" class="w-3.5 h-3.5 text-rose-300"></i>
+            <span>Silenciar</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         PÁGINA 1: PORTADA INICIAL LIMPIA SOBRE FONDO OSCURO
+         ========================================================= -->
+    <section id="page-1" class="page-layer page-visible flex flex-col items-center justify-center px-6 text-center">
+        <div class="max-w-md w-full flex flex-col items-center space-y-8">
+            <div id="intro-reveal-header" class="hidden opacity-0 translate-y-3 transition-all duration-500 space-y-3">
+                <h1 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-100 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_26px_rgba(244,114,182,0.55)]" style="font-size: clamp(2.75rem, 11vw, 4.2rem);">
+                    Para Jiromy ❤️
+                </h1>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-300/35 backdrop-blur-md shadow-[0_0_16px_rgba(244,114,182,0.2)]">
+                    <span class="w-2 h-2 rounded-full bg-pink-300 animate-pulse shadow-[0_0_8px_rgba(249,168,212,0.9)]"></span>
+                    <span class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-pink-100">
+                        De parte de Xavi
+                    </span>
+                </div>
+            </div>
+
+            <p class="font-script-linked text-2xl sm:text-[26px] text-pink-50/95 leading-snug max-w-xs drop-shadow-[0_2px_12px_rgba(244,114,182,0.25)]">
+                Para empezar con esta despedida, presiona el botón del corazón 😘
+            </p>
+
+            <div class="pt-1 w-full flex flex-col items-center">
+                <button
+                    id="btn-start"
+                    type="button"
+                    onclick="handleStart()"
+                    aria-label="Empezar despedida en pantalla completa"
+                    class="start-heart-btn touch-btn w-24 h-24 rounded-full border-2 border-pink-200/80 active:scale-95 text-white flex flex-col items-center justify-center gap-0.5 transition-all"
+                >
+                    <svg viewBox="0 0 24 24" class="start-heart-icon-svg" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="text-[10px] font-bold tracking-wider uppercase text-white leading-none">INICIAR</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 2: CARTA INICIAL CON ESCRITURA PROGRESIVA
+         ========================================================= -->
+    <section id="page-2" class="page-layer page-hidden flex flex-col px-5 pt-14 pb-12">
+        <div id="page-2-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center letter-scroll py-2 space-y-6">
+            <article class="rounded-3xl bg-white/[0.04] border border-pink-400/25 p-5 sm:p-7 backdrop-blur-md shadow-[0_0_32px_rgba(244,114,182,0.14)] space-y-6">
+                <div class="text-center border-b border-pink-400/25 pb-3.5">
+                    <h2 class="font-script-linked font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-100 via-pink-400 to-rose-300 tracking-[0.14em] uppercase drop-shadow-[0_0_20px_rgba(244,114,182,0.65)]" style="font-size: clamp(2.1rem, 9.2vw, 2.85rem);">
+                        DE XAVI:
+                    </h2>
+                </div>
+
+                <div class="text-[15px] sm:text-[16px] leading-[1.85] text-slate-100 font-normal whitespace-pre-line">
+                    <span id="typed-body"></span><span id="cursor-body" class="typing-cursor"></span>
+                </div>
+
+                <div id="final-phrase-wrapper" class="hidden pt-3 border-t border-pink-400/20 text-center">
+                    <p class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 leading-relaxed drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)]" style="font-size: clamp(1.45rem, 6.5vw, 2rem);">
+                        <span id="typed-final-phrase"></span><span id="cursor-final" class="typing-cursor"></span>
+                    </p>
+                </div>
+
+                <div id="after-text-next-wrapper" class="hidden pt-2">
+                    <button
+                        type="button"
+                        onclick="navigateTo(3)"
+                        class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(244,114,182,0.45)] transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Seguir</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 3: 15 CARTAS INTERACTIVAS DE AMOR + MENSAJE FINAL
+         ========================================================= -->
+    <section id="page-3" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-24">
+        <div id="videos-scroll-container" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-5">
+            <div id="letters-grid-view" class="space-y-5 pb-6">
+                <div class="text-center space-y-1.5 pt-1">
+                    <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_20px_rgba(244,114,182,0.4)]" style="font-size: clamp(2rem, 8.5vw, 2.75rem);">
+                        Para Jiromy 💐
+                    </h2>
+                    <p class="text-xs sm:text-sm text-pink-100/80 tracking-wide">
+                        Toca una carta 💖
+                    </p>
+                </div>
+
+                <div id="letters-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+
+                <div class="rounded-2xl bg-gradient-to-b from-pink-500/[0.12] via-white/[0.06] to-rose-500/[0.10] border border-pink-400/45 p-5 sm:p-6 backdrop-blur-md shadow-[0_0_28px_rgba(244,114,182,0.18)]">
+                    <p class="font-serif-final italic text-[16px] sm:text-[17.5px] leading-[1.82] text-pink-50 font-semibold text-center drop-shadow-[0_2px_10px_rgba(244,114,182,0.32)]">
+                        De tantos momentos, tantas risas y tantos recuerdos, hoy solo me quedan estos pequeños fragmentos. No sé si algún día volveremos a coincidir, pero si algo tengo claro es que, durante un tiempo, fuiste una de las partes más bonitas de mi vida. Gracias por haber sido parte de mi historia. ❤️‍🩹
+                    </p>
+                </div>
+
+                <div class="pt-1 flex justify-center">
+                    <button
+                        type="button"
+                        onclick="navigateTo(4)"
+                        class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(244,114,182,0.45)] transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Siguiente</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="letter-detail-view" class="hidden space-y-4 pb-6">
+                <div class="flex items-center justify-between">
+                    <button
+                        type="button"
+                        onclick="closeLetterDetail()"
+                        class="touch-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 border border-pink-400/35 text-pink-100 text-xs font-medium flex items-center gap-1.5 transition-all"
+                    >
+                        <i data-lucide="x" class="w-4 h-4 text-pink-300"></i>
+                        <span>Salir de la carta</span>
+                    </button>
+                </div>
+                <div class="rounded-2xl bg-gradient-to-b from-pink-500/[0.14] via-white/[0.06] to-rose-500/[0.10] border border-pink-400/45 p-6 sm:p-8 space-y-4 backdrop-blur-md shadow-[0_0_30px_rgba(244,114,182,0.2)]">
+                    <div class="flex items-center justify-center gap-2 text-pink-300 text-xs font-semibold tracking-[0.2em] uppercase">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400"></i>
+                        <span id="detail-letter-badge">Carta #1</span>
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400"></i>
+                    </div>
+                    <p id="detail-letter-words" class="font-serif-final italic leading-[1.48] text-white font-semibold text-center whitespace-pre-line drop-shadow-[0_2px_14px_rgba(244,114,182,0.42)]" style="font-size: clamp(1.7rem, 7.8vw, 2.55rem);"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 4: 7 RECUERDOS CON SUS 7 VÍDEOS INTEGRADOS
+         ========================================================= -->
+    <section id="page-4" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-20">
+        <div id="seven-videos-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-6">
+            <div class="text-center space-y-2 pt-2">
+                <p class="text-xs uppercase tracking-[0.22em] text-pink-300/90 font-semibold">
+                    7 RECUERDOS 💞
+                </p>
+                <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 leading-snug" style="font-size: clamp(1.38rem, 5.8vw, 1.85rem); text-shadow: 0 0 24px rgba(244, 114, 182, 0.3);">
+                    7 RECUERDOS y huellas inolvidables que el tiempo no borró de mi alma 😻
+                </h2>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.04] border border-pink-400/25 p-5 sm:p-6 backdrop-blur-md">
+                <p class="text-[14.5px] sm:text-[15.5px] leading-[1.82] text-slate-100 font-normal whitespace-pre-line">Entre tantos días compartidos y caminos que hoy siguen rumbos distintos, hay 7 RECUERDOS que quedaron grabados en lo más profundo de mi corazón ❤️‍🩹. No son simples instantes pasajeros, sino momentos llenos de vida, ternura y verdad que marcaron una etapa que jamás podré mirar con indiferencia.
+
+En cada uno de estos 7 RECUERDOS vive algo de lo que fuimos: la dulzura de un gesto, la calidez de una charla sincera, la complicidad de una risa y esa paz tan particular que sentía cuando estabas cerca 😘. A veces duele aceptar que ya no estamos en el mismo lugar 😔, pero me consuela saber que lo vivido existió de verdad.
+
+No guardo estos 7 RECUERDOS para aferrarme a lo que ya no puede ser, sino para honrar lo bonito que hubo entre nosotros 🫂. Son como siete luces suaves que me recuerdan que tu cariño dejó una marca sincera en mi historia.
+
+Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, pero hoy estos 7 RECUERDOS y pedacitos de tu esencia siguen ocupando un lugar sagrado y lleno de gratitud dentro de mí ♾️.</p>
+            </div>
+
+            <div class="space-y-3">
+                <p class="text-xs uppercase tracking-[0.18em] text-pink-300/85 font-medium text-center">
+                    7 RECUERDOS 💕
+                </p>
+                <div id="seven-memories-list" class="space-y-4"></div>
+            </div>
+
+            <div class="pt-2 pb-6 flex justify-center">
+                <button
+                    type="button"
+                    onclick="navigateTo(5)"
+                    class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(244,114,182,0.45)] transition-all flex items-center justify-center gap-2"
+                >
+                    <span>Siguiente</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 5: TE AMO EN TODOS LOS IDIOMAS (CORAZONES INTERACTIVOS)
+         ========================================================= -->
+    <section id="page-5" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-10">
+        <div id="all-languages-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-5">
+            <div id="hearts-grid-view" class="space-y-5 pb-6">
+                <div class="text-center space-y-1.5 pt-2">
+                    <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 leading-snug" style="font-size: clamp(1.75rem, 7.5vw, 2.4rem); text-shadow: 0 0 24px rgba(244, 114, 182, 0.3);">
+                        Te amo en todos los idiomas 💘
+                    </h2>
+                    <p class="text-xs text-pink-100/75 tracking-wide">
+                        Toca un corazón 💝
+                    </p>
+                </div>
+
+                <div id="hearts-list" class="grid grid-cols-3 gap-y-4 gap-x-2 justify-items-center pt-1"></div>
+                <div id="big-heart-container" class="pt-2 flex justify-center"></div>
+
+                <div class="pt-2 flex justify-center">
+                    <button
+                        type="button"
+                        onclick="navigateTo(6)"
+                        class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(244,114,182,0.45)] transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Siguiente</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="heart-detail-view" class="hidden space-y-6 pb-8">
+                <div class="flex items-center justify-start">
+                    <button
+                        type="button"
+                        onclick="closeHeartDetail()"
+                        class="touch-btn px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 border border-pink-400/35 text-pink-100 text-xs font-medium flex items-center gap-1.5 transition-all"
+                    >
+                        <i data-lucide="x" class="w-4 h-4 text-pink-300"></i>
+                        <span>Salir del corazón</span>
+                    </button>
+                </div>
+
+                <div id="heart-reveal-content" class="px-2 py-3 space-y-5 text-center">
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-pink-400/70"></span>
+                        <i data-lucide="heart" class="w-4 h-4 text-pink-300 fill-pink-400/80 drop-shadow-[0_0_10px_rgba(244,114,182,0.8)]"></i>
+                        <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-pink-400/70"></span>
+                    </div>
+                    <h3 id="detail-heart-title" class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-300 to-rose-300 leading-snug drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)]" style="font-size: clamp(1.35rem, 6vw, 1.8rem);"></h3>
+                    <p id="detail-heart-words" class="font-serif-final italic text-[17.5px] sm:text-[19px] leading-[1.85] text-pink-50/95 font-medium whitespace-pre-line drop-shadow-[0_2px_12px_rgba(244,114,182,0.28)]"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 6: CARTA GRANDE CON ESCRITURA PROGRESIVA DE DESPEDIDA
+         ========================================================= -->
+    <section id="page-6" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-16 pb-10">
+        <div id="farewell-letter-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2">
+            <article class="rounded-3xl bg-gradient-to-b from-pink-500/[0.12] via-neutral-950/90 to-rose-500/[0.10] border border-pink-400/40 p-5 sm:p-7 backdrop-blur-md shadow-[0_0_36px_rgba(244,114,182,0.2)] space-y-5">
+                <div class="text-center space-y-2 border-b border-pink-400/20 pb-4">
+                    <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pink-500/15 border border-pink-400/35 text-pink-300 shadow-[0_0_16px_rgba(244,114,182,0.3)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-pink-400 text-pink-200 drop-shadow-[0_0_8px_rgba(244,114,182,0.85)]" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 leading-snug drop-shadow-[0_2px_12px_rgba(244,114,182,0.35)]" style="font-size: clamp(1.35rem, 6vw, 1.85rem);">
+                        MI ÚLTIMA DESPEDIDA, JIROMY ❣️
+                    </h2>
+                </div>
+
+                <div class="text-[15px] sm:text-[16px] leading-[1.85] text-slate-100 font-normal whitespace-pre-line">
+                    <span id="typed-farewell-body"></span><span id="cursor-farewell-body" class="typing-cursor"></span>
+                </div>
+
+                <div id="farewell-closing-wrapper" class="hidden pt-4 border-t border-pink-400/25 text-center space-y-2">
+                    <p class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 leading-relaxed whitespace-pre-line drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)]" style="font-size: clamp(1.15rem, 5vw, 1.45rem);">
+                        <span id="typed-farewell-closing"></span><span id="cursor-farewell-closing" class="typing-cursor"></span>
+                    </p>
+                </div>
+
+                <div id="farewell-next-wrapper" class="hidden pt-4">
+                    <button
+                        type="button"
+                        onclick="navigateTo(7)"
+                        class="touch-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(244,114,182,0.45)] transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>Siguiente</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 7: CORAZÓN DE PARTÍCULAS ANIMADO
+         ========================================================= -->
+    <section id="page-7" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-14 pb-8">
+        <div class="w-full max-w-md mx-auto flex-1 flex flex-col justify-between py-1 space-y-3">
+            <div class="flex-1 flex flex-col items-center justify-center space-y-3 text-center min-h-0">
+                <div id="final-heart-stage" class="w-full flex items-center justify-center relative" style="min-height: 320px;">
+                    <canvas id="final-heart-canvas" width="340" height="330" class="block mx-auto"></canvas>
+                </div>
+
+                <div class="px-2 min-h-[4.8rem] flex items-center justify-center">
+                    <p class="font-script-linked text-[24px] sm:text-[28px] leading-[1.42] text-pink-100 font-semibold drop-shadow-[0_2px_14px_rgba(244,114,182,0.45)]">
+                        <span id="typed-last-page-closing"></span><span id="cursor-last-page-closing" class="typing-cursor"></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-1 pb-1">
+                <button
+                    type="button"
+                    onclick="navigateTo(8)"
+                    class="touch-btn w-full py-4 px-6 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 hover:from-pink-400 hover:to-rose-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_28px_rgba(244,114,182,0.5)] transition-all flex items-center justify-center gap-2.5"
+                >
+                    <span>Siguiente</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 8: ADIOS JIROMY (CORAZÓN CON FOTO + NOTA DE VOZ WHATSAPP)
+         ========================================================= -->
+    <section id="page-8" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-16 pb-8">
+        <div id="final-page-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-between letter-scroll py-2 space-y-6">
+            <div class="flex-1 flex flex-col items-center justify-center space-y-6 text-center">
+                <div class="space-y-2">
+                    <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_24px_rgba(244,114,182,0.5)]" style="font-size: clamp(2.1rem, 9vw, 3rem);">
+                        ADIOS JIROMY
+                    </h2>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-pink-300/85 font-medium">
+                        Jiromy &amp; Xavi 💗
+                    </p>
+                </div>
+
+                <div class="final-photo-heart-wrapper">
+                    <svg viewBox="0 0 240 215" class="final-photo-heart-svg" role="img" aria-label="Recuerdo de Jiromy y Xavi">
+                        <defs>
+                            <clipPath id="final-heart-clip">
+                                <path d="M120 202 C120 202 16 135 16 64 C16 30 42 8 74 8 C94 8 110 18 120 34 C130 18 146 8 166 8 C198 8 224 30 224 64 C224 135 120 202 120 202 Z" />
+                            </clipPath>
+                            <linearGradient id="finalHeartBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fbcfe8" />
+                                <stop offset="50%" stop-color="#f472b6" />
+                                <stop offset="100%" stop-color="#be185d" />
+                            </linearGradient>
+                        </defs>
+                        <g clip-path="url(#final-heart-clip)">
+                            <rect x="0" y="0" width="240" height="215" fill="#18181b" />
+                            <image
+                                id="final-heart-photo"
+                                href="imagen.jpg"
+                                x="0"
+                                y="0"
+                                width="240"
+                                height="215"
+                                preserveAspectRatio="xMidYMid slice"
+                                onerror="this.setAttribute('href', 'https://placehold.co/480x430/1f0614/f9a8d4?text=Jiromy+%26+Xavi');"
+                            />
+                        </g>
+                        <path
+                            d="M120 202 C120 202 16 135 16 64 C16 30 42 8 74 8 C94 8 110 18 120 34 C130 18 146 8 166 8 C198 8 224 30 224 64 C224 135 120 202 120 202 Z"
+                            fill="none"
+                            stroke="url(#finalHeartBorderGrad)"
+                            stroke-width="3"
+                        />
+                    </svg>
+                </div>
+
+                <!-- Reproductor de nota de voz estilo WhatsApp justo debajo del corazón -->
+                <div class="w-full rounded-2xl bg-neutral-900/90 border border-pink-400/35 px-3.5 py-3 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.65)] text-left space-y-2">
+                    <div class="flex items-center gap-3">
+                        <button
+                            id="btn-voice-toggle"
+                            type="button"
+                            onclick="toggleVoiceNotePlayback()"
+                            aria-label="Reproducir o pausar nota de voz"
+                            class="touch-btn w-11 h-11 rounded-full bg-gradient-to-br from-pink-400 to-rose-600 hover:from-pink-300 hover:to-rose-500 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(236,72,153,0.45)] transition-all"
+                        >
+                            <i id="voice-toggle-icon" data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>
+                        </button>
+
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <div
+                                id="wa-waveform-track"
+                                onclick="handleWaveformSeek(event)"
+                                role="slider"
+                                tabindex="0"
+                                aria-label="Progreso de la nota de voz"
+                                class="h-7 flex items-center gap-[3px] cursor-pointer px-0.5"
+                            ></div>
+                            <div class="flex items-center justify-between text-[11px] text-pink-200/80 font-mono tabular-nums">
+                                <span id="voice-time-label">0:00</span>
+                                <span class="font-sans text-[10px] tracking-wider uppercase text-pink-300/75">Nota de voz</span>
+                            </div>
+                        </div>
+
+                        <div class="w-9 h-9 rounded-full bg-pink-500/15 border border-pink-400/30 flex items-center justify-center shrink-0 text-pink-300">
+                            <i data-lucide="mic" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                        <p id="voice-status-note" class="text-[11px] text-pink-200/70 truncate">
+                            16-12-2026 19.51.m4a (GitHub)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-1 pb-1">
+                <button
+                    id="btn-finish-exit"
+                    type="button"
+                    onclick="finishAndReturnHome()"
+                    class="touch-btn w-full py-4 px-6 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 hover:from-rose-400 hover:to-pink-400 active:scale-95 text-white font-semibold text-sm tracking-wide shadow-[0_0_28px_rgba(244,114,182,0.5)] transition-all flex items-center justify-center gap-2.5"
+                >
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Finalizar, salir de pantalla completa y volver al inicio</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notificación Toast -->
+    <div id="toast-notification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-neutral-900/95 border border-pink-400/40 text-pink-100 text-xs font-medium shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 text-center max-w-[90vw]"></div>
+
+    <script>
+        /* =========================================================
+           TEXTOS Y COLECCIONES DE CONTENIDO
+           ========================================================= */
+        const MAIN_LETTER_TEXT = `Hola, Jiromy. Espero que estés muy bien. Sé que tú ya tuviste la oportunidad de despedirte, de decir todo aquello que quizás necesitabas expresar, pero yo todavía no había tenido ese momento. Y aunque quizá estas palabras lleguen un poco tarde, siento que también merezco tener la oportunidad de despedirme, de expresar lo que llevo dentro y cerrar esta etapa a mi manera ❤️.
+
+Por eso, hoy quiero dedicarte estas últimas palabras. No para cambiar nada, ni para pedirte que las cosas sean diferentes, sino simplemente porque hay despedidas que uno necesita dar para poder seguir adelante 🥀.`;
+
+        const FINAL_HIGHLIGHT_TEXT = `Y esta, Jiromy, es la mía.`;
+
+        const SEVEN_MEMORIES_DATA = [
+            {
+                number: 1,
+                title: "7 RECUERDOS #1 — Tu sonrisa espontánea 😻",
+                caption: "Esa forma tan tuya de iluminar cualquier instante con solo sonreír, haciéndome olvidar cualquier preocupación 💗.",
+                videoSrc: "video1.mp4"
+            },
+            {
+                number: 2,
+                title: "7 RECUERDOS #2 — Nuestras conversaciones sin mirar el reloj 👥",
+                caption: "Las horas que pasaban volando mientras hablábamos de todo y de nada, sintiendo que el mundo entero se detenía 🫂.",
+                videoSrc: "video2.mp4"
+            },
+            {
+                number: 3,
+                title: "7 RECUERDOS #3 — Las risas que nacían de la nada 🌷",
+                caption: "Cada broma, cada mirada cómplice y esa alegría genuina que solo surgía cuando estábamos juntos 👩‍❤️‍👨.",
+                videoSrc: "video3.mp4"
+            },
+            {
+                number: 4,
+                title: "7 RECUERDOS #4 — La paz que sentía cuando estabas cerca ⛅",
+                caption: "Esa tranquilidad inexplicable de saber que estabas ahí, convirtiéndote en mi lugar favorito 🩷.",
+                videoSrc: "video4.mp4"
+            },
+            {
+                number: 5,
+                title: "7 RECUERDOS #5 — Los planes y sueños que imaginamos 💐",
+                caption: "Todas las metas que me contaste y cada ilusión que alguna vez soñé con verte cumplir paso a paso 💘.",
+                videoSrc: "video5.mp4"
+            },
+            {
+                number: 6,
+                title: "7 RECUERDOS #6 — Tus pequeños gestos de cariño 💝",
+                caption: "Esos detalles sencillos y sinceros que demostraban tu ternura y que se quedaron grabados en mi memoria 🌹.",
+                videoSrc: "video6.mp4"
+            },
+            {
+                number: 7,
+                title: "7 RECUERDOS #7 — La versión más feliz de nosotros 💏",
+                caption: "El recuerdo intacto de lo bonito que fue coincidir contigo y haberte querido con todo el corazón ❣️.",
+                videoSrc: "video7.mp4"
+            }
+        ];
+
+        const FAREWELL_LETTER_BODY = `Bueno, Jiromy, esto es algo del amor que aún sigo teniendo por ti y de todo lo que alguna vez hice por ti. Si todo lo que hice estuvo mal, tal vez sí, y si lo dije, solo cosas bonitas y nunca te demostré en realidad lo profundo que te amaba, entonces hoy quiero hacerlo por última vez.
+
+Quiero que sepas que hay hombres diferentes y que yo te podía esperar toda una vida. Hice muchas cosas que tal vez no te podían gustar, pero yo en verdad te amé. Sería algo injusto que me digas que no te amé, porque contigo hice cosas que nunca creí que haría con otra persona.
+
+Y si me costó tanto hacerte mucho daño, es quedarme solo. Tal vez para siempre no me amabas, pero yo sí te amaba. Inmensamente. Y yo no valoré todo eso. Te terminé de la forma más cobarde posible y quién diría que me terminaría arrepintiendo de eso poco a poco.
+
+Todos los recuerdos que vivimos se me vinieron a la mente y ahí es donde aprendí a valorar más lo que perdí por mi maldita estupidez. Cuando fuimos de viaje de excursión, seguro imaginaba los bonitos momentos que hubiera podido vivir contigo. Siempre estaba pensando en eso, y aunque mis actitudes y todo lo que hablaba me contradijeran, ahora te juro que sí lo hacía. Quizás no supe demostrarte de la manera correcta todo lo que sentía, pero nunca significó que no te quisiera.
+
+Y creo que se hizo realidad lo que querías para mí. Me arrepiento de todo el daño que te hice y no sabes cómo quisiera poder darme una oportunidad más contigo, pero ya te regalé la oportunidad que tú querías y sería algo muy injusto pensar que tú me la podrías dar. Solo me queda resignarme y verte desde lejos, verte feliz, aunque ya no sea conmigo.
+
+Si fue algo bueno o algo malo, gracias a ti empecé a valorar lo que tengo antes de perderlo por completo. Yo te veo más feliz sin mí y la verdad agradezco a Dios y al destino por haberte puesto en mi camino. Y sé que todo lo que un día te dije, que nunca te iba a dejar ir y que siempre iba a estar ahí, ahora se ha vuelto una realidad diferente a la que imaginaba.
+
+Quizás por mi culpa ya no podamos compartir una vida juntos. Quizás y si lo hubiera hecho todo de otra manera, las cosas serían diferentes. Pero no quiero quedarme solamente pensando en lo que pudo haber sido. También quiero reconocer mis errores, aceptar las consecuencias y aprender de todo esto.
+
+Esta es mi despedida, Jiromy, y aunque esto no cambie nada, quería dedicarte unas palabras a la chica que se ganó mi corazón, a la chica que entendió mis sentimientos, que me aceptó con todo y mis defectos ❤️.
+
+Espero que encuentres el amor de tu vida, que logres todo lo que un día me contaste, que cumplas tus sueños y que nunca te falten motivos para sonreír. Quisiera poder verte alcanzar cada una de tus metas, aunque ya no me corresponda estar a tu lado para celebrarlas.
+
+Jiromy, espero que encuentres el AMOR DE TU VIDA, que logres todo lo que un día me contaste, que yo pueda verte triunfar y agradeceré mucho que me hayas aguantado tanto tiempo. Cumple tus sueños, Jiromy.
+
+Quisiera volver contigo, pero sé que ya no se puede. No merezco que me des otra oportunidad y lo entiendo. Yo fui el que te falló y no tú. Tú eres la mejor chica del mundo, My love ♥️.
+
+Bueno, esta es mi despedida, Darling. Tú me enseñaste muchas cosas, TU AMOR, y siempre, pero siempre, te llevaré en mi corazón, MI CACHETONCITA HERMOSA. Cuídate mucho 👩‍❤️‍💋‍👨.
+
+No sé si algún día volverás a leer estas palabras o si simplemente quedarán guardadas como una última muestra de lo que sentí por ti. Pero, si hay algo que quisiera que nunca olvidaras, es que alguna vez hubo alguien que soñó con compartir una vida contigo, que imaginó tantos momentos a tu lado y que, aunque cometió errores, tuvo un cariño inmenso por ti. No fui perfecto, Jiromy, y quizás tampoco fui lo que necesitabas, pero lo que sentí por ti fue real.
+
+Y si alguna vez recuerdas nuestra historia, espero que no recuerdes solamente cómo terminó, sino también aquellos momentos en los que fuimos felices, las risas que compartimos y todas esas pequeñas cosas que hicieron especial nuestra historia. Yo, por mi parte, no voy a negar que fuiste alguien muy importante en mi vida 👩‍❤️‍👩.
+
+Y COMO UN DÍA TE PEDÍA, SOLO AGUÁNTAME HASTA EL FINAL DE CLASES, PORQUE DESPUÉS DE ESE DÍA NUNCA ME VOLVERÁS A VER 👨‍❤️‍👨.`;
+
+        const FAREWELL_CLOSING_TEXT = `HASTA SIEMPRE, JIROMY 🥀.
+
+MI CACHETONCITA HERMOSA, TE AMÉ, TE AMO Y TE SEGUIRÉ AMANDO POR EL RESTO DE MI VIDA ❤️‍🩹.
+
+CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
+
+        const LAST_PAGE_CLOSING_TEXT = `JIROMY Y XAVI siempre estarán escritos en nuestros corazones ♾️`;
+
+        const FIFTEEN_LOVE_PHRASES = [
+            "Amarte fue lo más bonito y verdadero que le pudo pasar a mi corazón ❤️.",
+            "Desde que llegaste a mi vida, entendí lo que significa querer a alguien con toda el alma 💖.",
+            "Tu sonrisa siempre tuvo el poder de iluminar hasta mis días más difíciles 😻.",
+            "No importa cuánto tiempo pase, una parte de mi corazón siempre llevará tu nombre ♾️.",
+            "Contigo aprendí que el amor real se siente en los detalles más sencillos 🌷.",
+            "Eres y siempre serás la persona más especial que pasó por mi vida 💘.",
+            "Cada instante a tu lado se convirtió en uno de mis tesoros más grandes 💝.",
+            "Si pudiera volver a elegir a quién entregarle mi cariño, te elegiría mil veces más 😘.",
+            "Tu forma de ser, tu mirada y tu ternura me enamoraron por completo 🩷.",
+            "Amarte me enseñó a ser mejor, a sentir más profundo y a valorar cada momento 💓.",
+            "Aunque nuestros caminos tomen rumbos distintos, mi amor por ti siempre fue sincero ❤️‍🩹.",
+            "Nunca hubo nadie que lograra hacer latir mi corazón como tú lo hiciste 💞.",
+            "Llevo conmigo cada abrazo, cada palabra bonita y cada vez que me hiciste feliz 🫂.",
+            "Fuiste mi lugar favorito, mi calma y mi motivo más grande para sonreír 💐.",
+            "Te amo con todo mi corazón, Jiromy, y siempre ocuparás un lugar único en mi vida 💏."
+        ];
+
+        const HEARTS_DATA = [
+            {
+                title: "BIBLIA — 1 Corintios 13:7 ❤️",
+                text: "«Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta».\nAsí intenté amarte: con paciencia, esperanza y un corazón dispuesto a darlo todo."
+            },
+            {
+                title: "PABLO NERUDA — POESÍA 💖",
+                text: "«Te amo sin saber cómo, ni cuándo, ni de dónde».\nPorque hubo un momento en el que simplemente te convertiste en alguien inmensamente especial para mí."
+            },
+            {
+                title: "EL PRINCIPITO — SAINT-EXUPÉRY 🌹",
+                text: "«Fue el tiempo que pasaste con tu rosa lo que la hizo tan importante».\nY yo te dediqué una parte de mi tiempo que siempre tendrá un significado especial."
+            },
+            {
+                title: "MARIO BENEDETTI — REFLEXIÓN LITERARIA 🌷",
+                text: "Hay personas a las que uno no solamente quiere, sino que aprende a querer con cada pequeño detalle, cada conversación y cada instante compartido."
+            },
+            {
+                title: "SHAKESPEARE — ROMEO Y JULIETA 💘",
+                text: "Mi cariño por ti fue de esos sentimientos que hacen que el mundo parezca pequeño cuando se está junto a la persona indicada."
+            },
+            {
+                title: "EL DIARIO DE NOA — PELÍCULA 💞",
+                text: "«No soy nada especial, de eso estoy seguro. Soy un hombre común, con pensamientos comunes...».\nUna historia que recuerda que el amor puede ser inmenso incluso entre personas sencillas."
+            },
+            {
+                title: "ANTOINE DE SAINT-EXUPÉRY — REFLEXIÓN 💐",
+                text: "Quise hacerte sentir especial, no solamente con palabras, sino con cada detalle que nacía de mi cariño por ti."
+            },
+            {
+                title: "CANTARES 8:6 — BIBLIA ❣️",
+                text: "«Fuerte es como la muerte el amor».\nPorque lo que sentí por ti tuvo una intensidad que difícilmente podría explicar."
+            },
+            {
+                title: "REFLEXIÓN SOBRE EL AMOR 😘",
+                text: "Si alguna vez te faltaron pruebas de cuánto te quise, quisiera que supieras que hubo muchas cosas que hice simplemente porque verte feliz también me hacía feliz."
+            },
+            {
+                title: "Todo lo que sentí por ti ❤️‍🩹",
+                text: "No sé si alguna vez llegaste a comprender la inmensidad de mi cariño, pero yo sí sé cuánto intenté demostrarlo. Te quise con todo lo bonito que tenía para ofrecer, y aunque hoy nuestros caminos se separen, jamás voy a negar lo mucho que significaste para mí."
+            }
+        ];
+
+        const TOTAL_PAGES = 8;
+
+        /* =========================================================
+           ESTADO DE NAVEGACIÓN, MULTIMEDIA Y ANIMACIONES
+           ========================================================= */
+        let currentPage = 1;
+        let typingTimer = null;
+        let farewellTypingTimer = null;
+        let lastPageTypingTimer = null;
+        let finalHeartAnimId = null;
+        let typingCompleted = false;
+        let activeLetterIndex = null;
+        let activeHeartIndex = null;
+        let isJourneyLocked = false;
+        let isMusicMutedByUser = false;
+        let isMusicActive = false;
+        let pendingMusicRetry = false;
+        let musicPausedForVideo = false;
+        let musicPausedForVoiceNote = false;
+        let currentTrackIndex = 0;
+        let voiceNoteLoaded = false;
+
+        const BACKGROUND_PLAYLIST = Object.freeze([
+            "Morat_ DANNA - Idiota(MP3_320K).mp3",
+            "Morat_ Sebastián Yatra - Bajo La Mesa (Letra)(MP3_320K).mp3",
+            "Axel_ Kaay - Mi Corazón Es Tuyo (Cover Audio)(MP3_320K).mp3"
+        ]);
+
+        const VOICE_NOTE_CANDIDATES = Object.freeze([
+            "16-12-2026 19.51.m4a",
+            "16-12-2026%2019.51.m4a",
+            "nota_voz.mp3",
+            "nota_voz.m4a",
+            "nota_voz.ogg",
+            "nota_voz.wav",
+            "voz_jiromy.mp3",
+            "voz_jiromy.m4a"
+        ]);
+
+        function getTrackCandidateUrls(trackName) {
+            const encoded = encodeURIComponent(trackName);
+            return [
+                trackName,
+                `./${trackName}`,
+                `musica/${trackName}`,
+                `./musica/${trackName}`,
+                encoded,
+                `./${encoded}`,
+                `musica/${encoded}`,
+                `./musica/${encoded}`
+            ];
+        }
+
+        /* =========================================================
+           PARTÍCULAS Y CORAZONES FLOTANTES DEL FONDO GLOBAL
+           ========================================================= */
+        function initParticles() {
+            const canvas = document.getElementById('bg-particles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let particles = [];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+            }
+
+            function createParticles() {
+                const count = Math.min(200, Math.max(135, Math.floor((width * height) / 4800)));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    const isHeart = i % 2 === 0;
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: isHeart ? (Math.random() * 11 + 8.5) : (Math.random() * 3.4 + 1.4),
+                        vx: (Math.random() - 0.5) * 0.38,
+                        vy: -(Math.random() * 0.5 + 0.18),
+                        alpha: Math.random() * 0.72 + 0.28,
+                        pulse: Math.random() * Math.PI * 2,
+                        tone: i % 2 === 0 ? 'rosePink' : 'magentaGlow',
+                        isHeart
+                    });
+                }
+            }
+
+            function drawMiniHeart(x, y, size) {
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(x, y + topCurveHeight);
+                ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.25, x, y + size);
+                ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.25, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+                ctx.closePath();
+            }
+
+            function animateParticles() {
+                ctx.save();
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx + Math.sin(p.pulse * 0.55) * 0.22;
+                    p.y += p.vy;
+                    p.pulse += 0.024;
+
+                    if (p.y < -26) {
+                        p.y = height + 26;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -26) p.x = width + 26;
+                    if (p.x > width + 26) p.x = -26;
+
+                    const glowAlpha = Math.max(0.12, Math.min(0.95, p.alpha + Math.sin(p.pulse) * 0.26));
+                    if (p.tone === 'magentaGlow') {
+                        ctx.shadowBlur = p.isHeart ? 16 : 11;
+                        ctx.shadowColor = 'rgba(236, 72, 153, 0.88)';
+                    } else {
+                        ctx.shadowBlur = p.isHeart ? 14 : 9;
+                        ctx.shadowColor = 'rgba(244, 114, 182, 0.85)';
+                    }
+
+                    if (p.isHeart) {
+                        drawMiniHeart(p.x - p.r * 0.5, p.y - p.r * 0.5, p.r);
+                        ctx.fillStyle = p.tone === 'magentaGlow'
+                            ? `rgba(236, 72, 153, ${glowAlpha * 0.82})`
+                            : `rgba(244, 114, 182, ${glowAlpha * 0.8})`;
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.tone === 'magentaGlow'
+                            ? `rgba(244, 114, 182, ${glowAlpha * 0.94})`
+                            : `rgba(249, 168, 212, ${glowAlpha * 0.9})`;
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+                requestAnimationFrame(animateParticles);
+            }
+
+            resizeCanvas();
+            createParticles();
+            animateParticles();
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createParticles();
+            });
+        }
+
+        function initFloatingFarewellFigures() {
+            const container = document.getElementById('floating-farewell-layer');
+            if (!container) return;
+
+            const shapes = [
+                `<svg viewBox="0 0 24 24" class="w-5 h-5 text-pink-300/85 fill-pink-400/45 drop-shadow-[0_0_10px_rgba(244,114,182,0.65)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-rose-300/80 fill-rose-400/35 drop-shadow-[0_0_8px_rgba(251,113,133,0.55)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-200/80 fill-none stroke-current" stroke-width="1.7"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-pink-200/80 fill-pink-200/50"><path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.43L12 16.84l-6.2 4.46 2.35-7.43L2 9.4h7.6z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-300/85 fill-current"><path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/></svg>`
+            ];
+
+            const count = 36;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                const leftPct = (i * (100 / count) + (Math.random() * 3 - 1.5)).toFixed(1);
+                const duration = (13 + Math.random() * 11).toFixed(1);
+                const delay = (-Math.random() * 22).toFixed(1);
+                const driftX = ((Math.random() - 0.5) * 38).toFixed(0);
+                const scale = (0.8 + Math.random() * 0.65).toFixed(2);
+                const maxOp = (0.34 + Math.random() * 0.22).toFixed(2);
+                const startRot = (-14 + Math.random() * 28).toFixed(0);
+                const midRot = (-14 + Math.random() * 28).toFixed(0);
+                const endRot = (-14 + Math.random() * 28).toFixed(0);
+                const svg = i % 3 === 0 ? shapes[0] : shapes[i % shapes.length];
+
+                html += `
+                    <div class="farewell-float-item" style="left:${leftPct}%; animation-duration:${duration}s; animation-delay:${delay}s; --drift-x:${driftX}px; --item-scale:${scale}; --max-opacity:${maxOp}; --start-rot:${startRot}deg; --mid-rot:${midRot}deg; --end-rot:${endRot}deg;">
+                        ${svg}
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        /* =========================================================
+           NOTIFICACIONES Y PANTALLA COMPLETA
+           ========================================================= */
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function isCurrentlyFullscreen() {
+            const fullscreenEl = document.fullscreenElement
+                || document.webkitFullscreenElement
+                || document.mozFullScreenElement
+                || document.msFullscreenElement;
+            const byApi = Boolean(fullscreenEl);
+            const byDisplayMode = typeof window.matchMedia === 'function'
+                && window.matchMedia('(display-mode: fullscreen)').matches;
+            const byViewport = Math.abs(window.innerHeight - screen.height) <= 2
+                && Math.abs(window.innerWidth - screen.width) <= 2;
+            return byApi || byDisplayMode || byViewport;
+        }
+
+        function updateFullscreenButtonVisibility() {
+            const fsControl = document.getElementById('fullscreen-top-control');
+            if (!fsControl) return;
+            if (isCurrentlyFullscreen()) {
+                fsControl.classList.add('hidden');
+            } else {
+                fsControl.classList.remove('hidden');
+            }
+        }
+
+        function enterFullscreenMode() {
+            const docEl = document.documentElement;
+            try {
+                if (!isCurrentlyFullscreen()) {
+                    if (docEl.requestFullscreen) {
+                        const promise = docEl.requestFullscreen();
+                        if (promise && typeof promise.then === 'function') {
+                            promise.then(() => updateFullscreenButtonVisibility()).catch(() => updateFullscreenButtonVisibility());
+                        }
+                    } else if (docEl.webkitRequestFullscreen) {
+                        docEl.webkitRequestFullscreen();
+                    }
+                }
+            } catch (err) {}
+            updateFullscreenButtonVisibility();
+            setTimeout(updateFullscreenButtonVisibility, 120);
+        }
+
+        function exitFullscreenMode() {
+            try {
+                if (isCurrentlyFullscreen()) {
+                    if (document.exitFullscreen) {
+                        const promise = document.exitFullscreen();
+                        if (promise && typeof promise.then === 'function') {
+                            promise.then(() => updateFullscreenButtonVisibility()).catch(() => updateFullscreenButtonVisibility());
+                        }
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                }
+            } catch (err) {}
+            updateFullscreenButtonVisibility();
+            setTimeout(updateFullscreenButtonVisibility, 120);
+        }
+
+        function initJourneyLockGuards() {
+            try {
+                history.pushState({ lockedJourney: true }, '', window.location.href);
+                window.addEventListener('popstate', () => {
+                    if (isJourneyLocked) {
+                        history.pushState({ lockedJourney: true }, '', window.location.href);
+                        showToast('Solo puedes salir con el último botón al finalizar');
+                    }
+                });
+            } catch (e) {}
+
+            document.addEventListener('fullscreenchange', () => {
+                updateFullscreenButtonVisibility();
+                if (isJourneyLocked && !isCurrentlyFullscreen() && currentPage > 1 && currentPage < TOTAL_PAGES) {
+                    enterFullscreenMode();
+                }
+            });
+
+            document.addEventListener('webkitfullscreenchange', () => {
+                updateFullscreenButtonVisibility();
+            });
+
+            window.addEventListener('resize', updateFullscreenButtonVisibility, { passive: true });
+        }
+
+        /* =========================================================
+           VÍDEOS DE LOS 7 RECUERDOS
+           ========================================================= */
+        function pauseAllMemoryVideos(exceptVideo) {
+            document.querySelectorAll('#seven-memories-list video').forEach((vid) => {
+                if (vid !== exceptVideo && !vid.paused) {
+                    try {
+                        vid.pause();
+                    } catch (e) {}
+                }
+            });
+        }
+
+        function handleMemoryVideoPlay(activeVideo) {
+            pauseAllMemoryVideos(activeVideo);
+            stopVoiceNotePlayback(false);
+            musicPausedForVoiceNote = false;
+            const bgAudio = document.getElementById('bg-music-audio');
+            if (bgAudio && !bgAudio.paused) {
+                musicPausedForVideo = true;
+                try {
+                    bgAudio.pause();
+                } catch (e) {}
+                updateMusicButtonsUI(false);
+            }
+        }
+
+        function handleMemoryVideoStopOrPause() {
+            const anyPlaying = Array.from(document.querySelectorAll('#seven-memories-list video')).some(
+                (vid) => !vid.paused && !vid.ended
+            );
+            if (!anyPlaying && musicPausedForVideo) {
+                musicPausedForVideo = false;
+                if (isMusicActive && !isMusicMutedByUser && !musicPausedForVoiceNote && currentPage > 1) {
+                    ensureBackgroundMusicPlaying();
+                }
+            }
+        }
+
+        function handleMemoryVideoError(memoryNumber, fileName) {
+            const fallbackEl = document.getElementById(`memory-video-fallback-${memoryNumber}`);
+            if (fallbackEl) {
+                fallbackEl.textContent = `Aún no se puede cargar ${fileName}. Asegúrate de subirlo a la misma carpeta que index.html en GitHub.`;
+                fallbackEl.classList.remove('hidden');
+            }
+        }
+
+        function renderSevenMemoriesWithVideos() {
+            const list = document.getElementById('seven-memories-list');
+            if (!list) return;
+
+            list.innerHTML = SEVEN_MEMORIES_DATA.map((mem) => `
+                <article class="rounded-2xl bg-white/[0.04] border border-pink-400/25 p-4 backdrop-blur-md space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs text-pink-300 font-semibold">
+                        <span>${mem.title}</span>
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400/70 shrink-0"></i>
+                    </div>
+                    <p class="font-serif-final italic text-[14.5px] leading-relaxed text-pink-50/90">
+                        ${mem.caption}
+                    </p>
+                    <div class="overflow-hidden rounded-xl border border-pink-400/30 bg-black/70">
+                        <video
+                            src="${mem.videoSrc}"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            class="w-full max-h-[360px] object-contain bg-black"
+                            onplay="handleMemoryVideoPlay(this)"
+                            onpause="handleMemoryVideoStopOrPause()"
+                            onended="handleMemoryVideoStopOrPause()"
+                            onerror="handleMemoryVideoError(${mem.number}, '${mem.videoSrc}')"
+                        ></video>
+                    </div>
+                    <p id="memory-video-fallback-${mem.number}" class="hidden text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2"></p>
+                </article>
+            `).join('');
+        }
+
+        /* =========================================================
+           15 CARTAS INTERACTIVAS
+           ========================================================= */
+        function renderLettersGrid() {
+            const grid = document.getElementById('letters-grid');
+            if (!grid) return;
+
+            let html = '';
+            for (let i = 0; i < FIFTEEN_LOVE_PHRASES.length; i++) {
+                html += `
+                    <button
+                        type="button"
+                        onclick="openLetterDetail(${i})"
+                        aria-label="Abrir carta ${i + 1}"
+                        class="envelope-card touch-btn flex flex-col items-center justify-center p-2"
+                    >
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-folds"></div>
+                        <div class="envelope-seal">
+                            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-white text-white" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <span class="relative z-10 mt-1.5 text-[11px] font-semibold tracking-wider text-pink-100">
+                            #${i + 1}
+                        </span>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function openLetterDetail(index) {
+            if (index < 0 || index >= FIFTEEN_LOVE_PHRASES.length) return;
+            activeLetterIndex = index;
+
+            const badge = document.getElementById('detail-letter-badge');
+            const words = document.getElementById('detail-letter-words');
+
+            if (badge) badge.textContent = `Carta #${index + 1}`;
+            if (words) {
+                words.textContent = FIFTEEN_LOVE_PHRASES[index];
+                words.classList.remove('heart-reveal-anim');
+                void words.offsetWidth;
+                words.classList.add('heart-reveal-anim');
+            }
+
+            updateUIState();
+            const scrollContainer = document.getElementById('videos-scroll-container');
+            if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeLetterDetail() {
+            activeLetterIndex = null;
+            updateUIState();
+            const scrollContainer = document.getElementById('videos-scroll-container');
+            if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           CORAZONES INTERACTIVOS
+           ========================================================= */
+        function renderHeartsScreen() {
+            const heartsList = document.getElementById('hearts-list');
+            const bigHeartContainer = document.getElementById('big-heart-container');
+            if (!heartsList || !bigHeartContainer) return;
+
+            let smallHeartsHtml = '';
+            for (let i = 0; i < 9; i++) {
+                const gradId = `smallHeartGrad-${i}`;
+                smallHeartsHtml += `
+                    <button
+                        type="button"
+                        onclick="openHeartDetail(${i})"
+                        aria-label="Abrir corazón ${i + 1}"
+                        class="heart-shape-btn"
+                    >
+                        <svg viewBox="0 0 100 90" class="heart-shape-svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f9a8d4" />
+                                    <stop offset="55%" stop-color="#ec4899" />
+                                    <stop offset="100%" stop-color="#be185d" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M50 84 C50 84 8 56 8 27 C8 13 19 4 32 4 C40 4 46 8 50 15 C54 8 60 4 68 4 C81 4 92 13 92 27 C92 56 50 84 50 84 Z"
+                                fill="url(#${gradId})"
+                                stroke="rgba(251, 207, 232, 0.65)"
+                                stroke-width="2"
+                            />
+                        </svg>
+                        <span class="pointer-events-none absolute inset-0 flex items-center justify-center pb-1.5 font-serif-final font-bold text-lg text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+                            ${i + 1}
+                        </span>
+                    </button>
+                `;
+            }
+            heartsList.innerHTML = smallHeartsHtml;
+
+            bigHeartContainer.innerHTML = `
+                <button
+                    type="button"
+                    onclick="openHeartDetail(9)"
+                    aria-label="Abrir corazón: Todo lo que sentí por ti"
+                    class="heart-shape-btn"
+                >
+                    <svg viewBox="0 0 240 215" class="heart-shape-big-svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="bigHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f9a8d4" />
+                                <stop offset="52%" stop-color="#ec4899" />
+                                <stop offset="100%" stop-color="#9d174d" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                            d="M120 202 C120 202 16 135 16 64 C16 30 42 8 74 8 C94 8 110 18 120 34 C130 18 146 8 166 8 C198 8 224 30 224 64 C224 135 120 202 120 202 Z"
+                            fill="url(#bigHeartGrad)"
+                            stroke="rgba(251, 207, 232, 0.7)"
+                            stroke-width="2.5"
+                        />
+                    </svg>
+                    <span class="pointer-events-none absolute inset-0 flex items-center justify-center pb-4 px-8 text-center font-serif-final italic font-bold text-lg sm:text-xl leading-snug text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+                        Todo lo que sentí por ti
+                    </span>
+                </button>
+            `;
+        }
+
+        function openHeartDetail(index) {
+            if (index < 0 || index >= HEARTS_DATA.length) return;
+            activeHeartIndex = index;
+
+            const titleEl = document.getElementById('detail-heart-title');
+            const wordsEl = document.getElementById('detail-heart-words');
+            const revealBox = document.getElementById('heart-reveal-content');
+
+            if (titleEl) titleEl.textContent = HEARTS_DATA[index].title;
+            if (wordsEl) wordsEl.textContent = HEARTS_DATA[index].text;
+
+            if (revealBox) {
+                revealBox.classList.remove('heart-reveal-anim');
+                void revealBox.offsetWidth;
+                revealBox.classList.add('heart-reveal-anim');
+            }
+
+            updateUIState();
+            const scrollContainer = document.getElementById('all-languages-scroll');
+            if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeHeartDetail() {
+            activeHeartIndex = null;
+            updateUIState();
+            const scrollContainer = document.getElementById('all-languages-scroll');
+            if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           EFECTOS DE ESCRITURA MÁQUINA DE ESCRIBIR
+           ========================================================= */
+        function startTypewriterSequence() {
+            if (typingTimer) {
+                clearTimeout(typingTimer);
+                typingTimer = null;
+            }
+            typingCompleted = false;
+
+            const bodyEl = document.getElementById('typed-body');
+            const cursorBody = document.getElementById('cursor-body');
+            const finalWrapper = document.getElementById('final-phrase-wrapper');
+            const finalEl = document.getElementById('typed-final-phrase');
+            const cursorFinal = document.getElementById('cursor-final');
+            const nextWrapper = document.getElementById('after-text-next-wrapper');
+
+            if (bodyEl) bodyEl.textContent = '';
+            if (cursorBody) cursorBody.classList.remove('hidden');
+            if (finalWrapper) finalWrapper.classList.add('hidden');
+            if (finalEl) finalEl.textContent = '';
+            if (cursorFinal) cursorFinal.classList.remove('hidden');
+            if (nextWrapper) nextWrapper.classList.add('hidden');
+
+            let bodyIdx = 0;
+            function typeBodyChar() {
+                if (currentPage !== 2) return;
+                if (bodyIdx < MAIN_LETTER_TEXT.length) {
+                    const ch = MAIN_LETTER_TEXT.charAt(bodyIdx);
+                    if (bodyEl) bodyEl.textContent += ch;
+                    bodyIdx++;
+                    let delay = 22;
+                    if (ch === '\n') delay = 130;
+                    else if ('.!?'.includes(ch)) delay = 100;
+                    else if (',;'.includes(ch)) delay = 60;
+                    typingTimer = setTimeout(typeBodyChar, delay);
+                } else {
+                    if (cursorBody) cursorBody.classList.add('hidden');
+                    if (finalWrapper) finalWrapper.classList.remove('hidden');
+                    typeFinalPhrase();
+                }
+            }
+
+            let finalIdx = 0;
+            function typeFinalPhrase() {
+                if (currentPage !== 2) return;
+                if (finalIdx < FINAL_HIGHLIGHT_TEXT.length) {
+                    const ch = FINAL_HIGHLIGHT_TEXT.charAt(finalIdx);
+                    if (finalEl) finalEl.textContent += ch;
+                    finalIdx++;
+                    typingTimer = setTimeout(typeFinalPhrase, 40);
+                } else {
+                    if (cursorFinal) cursorFinal.classList.add('hidden');
+                    typingCompleted = true;
+                    if (nextWrapper) nextWrapper.classList.remove('hidden');
+                }
+            }
+
+            typeBodyChar();
+        }
+
+        function startFarewellTypewriter() {
+            if (farewellTypingTimer) {
+                clearTimeout(farewellTypingTimer);
+                farewellTypingTimer = null;
+            }
+
+            const bodyEl = document.getElementById('typed-farewell-body');
+            const cursorBody = document.getElementById('cursor-farewell-body');
+            const closingWrapper = document.getElementById('farewell-closing-wrapper');
+            const closingEl = document.getElementById('typed-farewell-closing');
+            const cursorClosing = document.getElementById('cursor-farewell-closing');
+            const nextWrapper = document.getElementById('farewell-next-wrapper');
+
+            if (bodyEl) bodyEl.textContent = '';
+            if (cursorBody) cursorBody.classList.remove('hidden');
+            if (closingWrapper) closingWrapper.classList.add('hidden');
+            if (closingEl) closingEl.textContent = '';
+            if (cursorClosing) cursorClosing.classList.remove('hidden');
+            if (nextWrapper) nextWrapper.classList.add('hidden');
+
+            let idx = 0;
+            function typeChar() {
+                if (currentPage !== 6) return;
+                if (idx < FAREWELL_LETTER_BODY.length) {
+                    const ch = FAREWELL_LETTER_BODY.charAt(idx);
+                    if (bodyEl) bodyEl.textContent += ch;
+                    idx++;
+                    let delay = 16;
+                    if (ch === '\n') delay = 100;
+                    else if ('.!?'.includes(ch)) delay = 75;
+                    else if (',;'.includes(ch)) delay = 40;
+                    farewellTypingTimer = setTimeout(typeChar, delay);
+                } else {
+                    if (cursorBody) cursorBody.classList.add('hidden');
+                    if (closingWrapper) closingWrapper.classList.remove('hidden');
+                    typeClosing();
+                }
+            }
+
+            let cIdx = 0;
+            function typeClosing() {
+                if (currentPage !== 6) return;
+                if (cIdx < FAREWELL_CLOSING_TEXT.length) {
+                    const ch = FAREWELL_CLOSING_TEXT.charAt(cIdx);
+                    if (closingEl) closingEl.textContent += ch;
+                    cIdx++;
+                    farewellTypingTimer = setTimeout(typeClosing, ch === '\n' ? 130 : 32);
+                } else {
+                    if (cursorClosing) cursorClosing.classList.add('hidden');
+                    if (nextWrapper) nextWrapper.classList.remove('hidden');
+                }
+            }
+
+            typeChar();
+        }
+
+        function startLastPageClosingTypewriter() {
+            if (lastPageTypingTimer) {
+                clearTimeout(lastPageTypingTimer);
+                lastPageTypingTimer = null;
+            }
+
+            const targetEl = document.getElementById('typed-last-page-closing');
+            const cursorEl = document.getElementById('cursor-last-page-closing');
+            if (targetEl) targetEl.textContent = '';
+            if (cursorEl) cursorEl.classList.remove('hidden');
+
+            let idx = 0;
+            function typeChar() {
+                if (currentPage !== 7) {
+                    if (targetEl && !targetEl.textContent) {
+                        targetEl.textContent = LAST_PAGE_CLOSING_TEXT;
+                    }
+                    return;
+                }
+                if (idx < LAST_PAGE_CLOSING_TEXT.length) {
+                    const ch = LAST_PAGE_CLOSING_TEXT.charAt(idx);
+                    if (targetEl) targetEl.textContent += ch;
+                    idx++;
+                    let delay = 40;
+                    if (',;'.includes(ch)) delay = 100;
+                    else if ('.!?'.includes(ch)) delay = 140;
+                    lastPageTypingTimer = setTimeout(typeChar, delay);
+                } else {
+                    if (cursorEl) cursorEl.classList.add('hidden');
+                }
+            }
+
+            typeChar();
+        }
+
+        /* =========================================================
+           CORAZÓN DE PARTÍCULAS ANIMADO (PÁGINA 7)
+           ========================================================= */
+        function stopFinalHeartAnimation() {
+            if (finalHeartAnimId) {
+                cancelAnimationFrame(finalHeartAnimId);
+                finalHeartAnimId = null;
+            }
+        }
+
+        function startFinalHeartAnimation() {
+            stopFinalHeartAnimation();
+            const canvas = document.getElementById('final-heart-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const GLYPHS = ['❤', '♥', '✦', '✧', '•', 'J', 'X', '♡', '✨', '*'];
+            const PALETTE = [
+                '255, 255, 255',
+                '253, 232, 243',
+                '249, 168, 212',
+                '244, 114, 182',
+                '236, 72, 153',
+                '219, 39, 119'
+            ];
+
+            const LOVE_ORBIT_PHRASES = [
+                { text: 'Te amo', angle: -2.42, rx: 0.42, ry: 0.34, phase: 0.1 },
+                { text: 'I love you', angle: -0.68, rx: 0.43, ry: 0.33, phase: 0.9 },
+                { text: 'Ti amo', angle: 2.52, rx: 0.42, ry: 0.35, phase: 1.7 },
+                { text: "Je t'aime", angle: 0.72, rx: 0.43, ry: 0.34, phase: 2.4 },
+                { text: "T'estimo", angle: -2.86, rx: 0.44, ry: 0.14, phase: 3.1 },
+                { text: "S'agapo", angle: -0.26, rx: 0.44, ry: 0.14, phase: 3.8 },
+                { text: 'Wo ai ni', angle: 2.08, rx: 0.37, ry: 0.39, phase: 4.5 },
+                { text: 'Seni seviyorum', angle: 1.06, rx: 0.37, ry: 0.39, phase: 5.2 },
+                { text: 'Te dua', angle: -1.57, rx: 0.02, ry: 0.44, phase: 5.9 },
+                { text: 'Siempre en mi corazón', angle: 1.57, rx: 0.02, ry: 0.45, phase: 6.5 },
+                { text: 'Hasta siempre', angle: 0.15, rx: 0.44, ry: 0.22, phase: 7.1 }
+            ];
+
+            let width = 340;
+            let height = 330;
+            let dpr = 1;
+            let particles = [];
+            let floatingHearts = [];
+            const startTime = performance.now();
+
+            function getExplicitDimensions() {
+                const stage = document.getElementById('final-heart-stage');
+                const measuredW = stage && stage.clientWidth > 60 ? stage.clientWidth : 0;
+                const w = Math.max(280, Math.min(measuredW || (window.innerWidth - 36), 360));
+                const h = 340;
+                return { w, h };
+            }
+
+            function sampleWordTargets(w, h) {
+                const off = document.createElement('canvas');
+                off.width = Math.floor(w);
+                off.height = Math.floor(h);
+                const octx = off.getContext('2d');
+                octx.clearRect(0, 0, off.width, off.height);
+                octx.fillStyle = '#ffffff';
+                octx.textAlign = 'center';
+                octx.textBaseline = 'middle';
+
+                const sizeMain = Math.max(28, Math.min(44, Math.floor(w * 0.125)));
+                const sizeMid = Math.max(20, Math.min(30, Math.floor(w * 0.085)));
+
+                octx.font = `700 ${sizeMain}px "Playfair Display", Georgia, serif`;
+                octx.fillText('JIROMY', w * 0.5, h * 0.35);
+
+                octx.font = `italic 700 ${sizeMid}px "Playfair Display", Georgia, serif`;
+                octx.fillText('Y', w * 0.5, h * 0.48);
+
+                octx.font = `700 ${sizeMain}px "Playfair Display", Georgia, serif`;
+                octx.fillText('XAVI', w * 0.5, h * 0.61);
+
+                const data = octx.getImageData(0, 0, off.width, off.height).data;
+                const pts = [];
+                const step = 4;
+                for (let y = 0; y < off.height; y += step) {
+                    for (let x = 0; x < off.width; x += step) {
+                        if (data[(y * off.width + x) * 4 + 3] > 110) {
+                            pts.push({ x, y });
+                        }
+                    }
+                }
+                return pts;
+            }
+
+            function getHeartPoint(u, v, cx, cy, scale) {
+                const hx = 16 * Math.pow(Math.sin(u), 3);
+                const hy = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u));
+                const radial = Math.pow(v, 0.38);
+                return {
+                    x: cx + hx * radial * scale,
+                    y: cy + (hy * radial - 1.3) * scale
+                };
+            }
+
+            function setupScene() {
+                const dims = getExplicitDimensions();
+                width = dims.w;
+                height = dims.h;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const heartScale = Math.min(width, height) / 38.5;
+                const wordPoints = sampleWordTargets(width, height);
+
+                const count = 560;
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    const u = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.06;
+                    const isBorder = i % 3 !== 0;
+                    const v = isBorder ? (0.84 + Math.random() * 0.16) : (0.1 + Math.random() * 0.85);
+                    const hp = getHeartPoint(u, v, cx, cy, heartScale);
+                    const wp = wordPoints.length > 0
+                        ? wordPoints[i % wordPoints.length]
+                        : { x: cx, y: cy };
+
+                    const ang = Math.random() * Math.PI * 2;
+                    const dist = Math.max(width, height) * (0.42 + Math.random() * 0.45);
+
+                    particles.push({
+                        sx: cx + Math.cos(ang) * dist,
+                        sy: cy + Math.sin(ang) * dist,
+                        wx: wp.x,
+                        wy: wp.y,
+                        hx: hp.x,
+                        hy: hp.y,
+                        isBorder,
+                        glyph: GLYPHS[i % GLYPHS.length],
+                        color: PALETTE[i % PALETTE.length],
+                        size: isBorder ? (8.5 + Math.random() * 4) : (7 + Math.random() * 3.5),
+                        phase: Math.random() * Math.PI * 2,
+                        swirl: i % 2 === 0 ? 1 : -1,
+                        delay: (i / count) * 0.9
+                    });
+                }
+
+                floatingHearts = [];
+                for (let k = 0; k < 40; k++) {
+                    floatingHearts.push({
+                        x: cx + (Math.random() - 0.5) * width * 0.82,
+                        y: Math.random() * height,
+                        vy: 0.45 + Math.random() * 0.75,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        size: 8 + Math.random() * 7,
+                        alpha: 0.35 + Math.random() * 0.55,
+                        glyph: k % 3 === 0 ? '♥' : (k % 3 === 1 ? '♡' : '✦'),
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function smoothstep(e0, e1, x) {
+                const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+                return t * t * (3 - 2 * t);
+            }
+
+            function render(now) {
+                if (currentPage !== 7) {
+                    stopFinalHeartAnimation();
+                    return;
+                }
+
+                const elapsed = (now - startTime) / 1000;
+                ctx.save();
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, width, height);
+
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const heartScale = Math.min(width, height) / 38.5;
+
+                const toHeart = smoothstep(1.9, 3.6, elapsed);
+                const spiral = Math.sin(toHeart * Math.PI);
+                const beatT = Math.max(0, elapsed - 3.1) * 3.2;
+                const beat = 1 + 0.065 * Math.pow(Math.max(0, Math.sin(beatT)), 3)
+                               + 0.03 * Math.pow(Math.max(0, Math.sin(beatT - 0.5)), 3);
+
+                const glowR = Math.min(width, height) * (0.4 + 0.04 * beat);
+                const grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, glowR);
+                grad.addColorStop(0, `rgba(244, 114, 182, ${0.28 * (0.35 + 0.65 * toHeart)})`);
+                grad.addColorStop(0.55, `rgba(219, 39, 119, ${0.14 * (0.35 + 0.65 * toHeart)})`);
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    const appear = smoothstep(p.delay, p.delay + 0.85, elapsed);
+                    if (appear <= 0.01) continue;
+
+                    const wordX = p.sx + (p.wx - p.sx) * appear;
+                    const wordY = p.sy + (p.wy - p.sy) * appear;
+
+                    const heartX = cx + (p.hx - cx) * beat;
+                    const heartY = cy + (p.hy - cy) * beat;
+
+                    let px = wordX + (heartX - wordX) * toHeart;
+                    let py = wordY + (heartY - wordY) * toHeart;
+
+                    if (spiral > 0.001) {
+                        const dx = px - cx;
+                        const dy = py - cy;
+                        const ang = spiral * 1.35 * p.swirl;
+                        const c = Math.cos(ang);
+                        const s = Math.sin(ang);
+                        px = cx + dx * c - dy * s;
+                        py = cy + dx * s + dy * c;
+                    }
+
+                    px += Math.cos(elapsed * 2.2 + p.phase) * 1.35;
+                    py += Math.sin(elapsed * 2.5 + p.phase) * 1.35;
+
+                    const flicker = 0.68 + 0.32 * Math.sin(elapsed * 4.8 + p.phase);
+                    const alpha = Math.min(1, appear * flicker * (p.isBorder ? 1 : 0.82));
+
+                    ctx.font = `700 ${p.size}px "Inter", sans-serif`;
+                    ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
+                    ctx.fillText(p.glyph, px, py);
+                }
+
+                const orbitMaster = smoothstep(3.3, 4.4, elapsed);
+                if (orbitMaster > 0.01) {
+                    const pFont = Math.max(11, Math.min(13.5, Math.floor(width * 0.036)));
+                    ctx.font = `italic 600 ${pFont}px "Playfair Display", Georgia, serif`;
+
+                    for (let j = 0; j < LOVE_ORBIT_PHRASES.length; j++) {
+                        const item = LOVE_ORBIT_PHRASES[j];
+                        const wave = 0.5 + 0.5 * Math.sin(elapsed * 1.45 + item.phase);
+                        const alpha = orbitMaster * (0.35 + 0.65 * wave);
+                        const ang = item.angle + Math.sin(elapsed * 0.55 + item.phase) * 0.08;
+                        const fx = cx + Math.cos(ang) * (width * item.rx);
+                        const fy = cy + Math.sin(ang) * (height * item.ry) - wave * 4;
+
+                        ctx.shadowColor = 'rgba(244, 114, 182, 0.85)';
+                        ctx.shadowBlur = 10;
+                        ctx.fillStyle = `rgba(253, 232, 243, ${alpha})`;
+                        ctx.fillText(item.text, fx, fy);
+                    }
+                    ctx.shadowBlur = 0;
+                }
+
+                const centerAlpha = smoothstep(3.6, 4.7, elapsed);
+                if (centerAlpha > 0.01) {
+                    const scalePulse = 0.96 + 0.04 * beat;
+                    ctx.save();
+                    ctx.translate(cx, cy - heartScale * 0.35);
+                    ctx.scale(scalePulse, scalePulse);
+
+                    const fMain = Math.max(19, Math.min(27, Math.floor(width * 0.072)));
+                    const fSub = Math.max(14, Math.min(19, Math.floor(width * 0.05)));
+
+                    ctx.shadowColor = 'rgba(244, 114, 182, 0.95)';
+                    ctx.shadowBlur = 18;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${0.98 * centerAlpha})`;
+                    ctx.font = `700 ${fMain}px "Playfair Display", Georgia, serif`;
+                    ctx.fillText('JIROMY', 0, -fMain * 0.72);
+
+                    ctx.fillStyle = `rgba(249, 168, 212, ${0.98 * centerAlpha})`;
+                    ctx.font = `italic 700 ${fSub}px "Playfair Display", Georgia, serif`;
+                    ctx.fillText('Y', 0, 0);
+
+                    ctx.fillStyle = `rgba(255, 255, 255, ${0.98 * centerAlpha})`;
+                    ctx.font = `700 ${fMain}px "Playfair Display", Georgia, serif`;
+                    ctx.fillText('XAVI', 0, fMain * 0.74);
+
+                    ctx.restore();
+                }
+
+                for (let k = 0; k < floatingHearts.length; k++) {
+                    const fh = floatingHearts[k];
+                    fh.y -= fh.vy;
+                    fh.x += fh.vx + Math.sin(elapsed * 2.1 + fh.phase) * 0.3;
+                    if (fh.y < 10) {
+                        fh.y = height - 8;
+                        fh.x = cx + (Math.random() - 0.5) * width * 0.8;
+                    }
+                    const fhAlpha = fh.alpha * (0.55 + 0.45 * Math.sin(elapsed * 3.2 + fh.phase));
+                    ctx.font = `${fh.size}px "Inter", sans-serif`;
+                    ctx.fillStyle = `rgba(249, 168, 212, ${fhAlpha})`;
+                    ctx.fillText(fh.glyph, fh.x, fh.y);
+                }
+
+                ctx.restore();
+                finalHeartAnimId = requestAnimationFrame(render);
+            }
+
+            setupScene();
+            render(startTime + 250);
+        }
+
+        /* =========================================================
+           NAVEGACIÓN Y MÚSICA DE FONDO
+           ========================================================= */
+        function updateUIState() {
+            for (let p = 1; p <= TOTAL_PAGES; p++) {
+                const layer = document.getElementById(`page-${p}`);
+                if (!layer) continue;
+                if (p === currentPage) {
+                    layer.classList.remove('page-hidden');
+                    layer.classList.add('page-visible');
+                } else {
+                    layer.classList.remove('page-visible');
+                    layer.classList.add('page-hidden');
+                }
+            }
+
+            const musicControls = document.getElementById('music-top-controls');
+            if (musicControls) {
+                if (currentPage > 1) {
+                    musicControls.classList.remove('hidden');
+                } else {
+                    musicControls.classList.add('hidden');
+                }
+            }
+
+            const lettersGridView = document.getElementById('letters-grid-view');
+            const letterDetailView = document.getElementById('letter-detail-view');
+            if (lettersGridView && letterDetailView) {
+                if (currentPage === 3) {
+                    const lettersGrid = document.getElementById('letters-grid');
+                    if (lettersGrid && lettersGrid.children.length === 0) {
+                        renderLettersGrid();
+                    }
+                }
+                if (currentPage === 3 && activeLetterIndex !== null) {
+                    lettersGridView.classList.add('hidden');
+                    letterDetailView.classList.remove('hidden');
+                } else {
+                    lettersGridView.classList.remove('hidden');
+                    letterDetailView.classList.add('hidden');
+                }
+            }
+
+            if (currentPage === 4) {
+                const memoriesList = document.getElementById('seven-memories-list');
+                if (memoriesList && memoriesList.children.length === 0) {
+                    renderSevenMemoriesWithVideos();
+                }
+            }
+
+            const heartsGridView = document.getElementById('hearts-grid-view');
+            const heartDetailView = document.getElementById('heart-detail-view');
+            if (heartsGridView && heartDetailView) {
+                if (currentPage === 5) {
+                    const heartsList = document.getElementById('hearts-list');
+                    const bigHeartContainer = document.getElementById('big-heart-container');
+                    if ((heartsList && heartsList.children.length === 0) || (bigHeartContainer && bigHeartContainer.children.length === 0)) {
+                        renderHeartsScreen();
+                    }
+                }
+                if (currentPage === 5 && activeHeartIndex !== null) {
+                    heartsGridView.classList.add('hidden');
+                    heartDetailView.classList.remove('hidden');
+                } else {
+                    heartsGridView.classList.remove('hidden');
+                    heartDetailView.classList.add('hidden');
+                }
+            }
+        }
+
+        function navigateTo(targetPage) {
+            if (targetPage === currentPage || targetPage < 1 || targetPage > TOTAL_PAGES) return;
+
+            if (currentPage === 4) {
+                pauseAllMemoryVideos();
+                musicPausedForVideo = false;
+            }
+            if (currentPage === 7) {
+                if (lastPageTypingTimer) {
+                    clearTimeout(lastPageTypingTimer);
+                    lastPageTypingTimer = null;
+                }
+                stopFinalHeartAnimation();
+            }
+            if (currentPage === 8) {
+                stopVoiceNotePlayback(false);
+                musicPausedForVoiceNote = false;
+            }
+
+            if (targetPage !== 3) {
+                activeLetterIndex = null;
+            }
+            if (targetPage !== 5) {
+                activeHeartIndex = null;
+            }
+
+            currentPage = targetPage;
+            updateUIState();
+            if (!isMusicMutedByUser && isMusicActive && !musicPausedForVoiceNote && !musicPausedForVideo) {
+                ensureBackgroundMusicPlaying();
+            }
+
+            if (targetPage === 2) {
+                startTypewriterSequence();
+            } else if (targetPage === 6) {
+                startFarewellTypewriter();
+            } else if (targetPage === 7) {
+                startFinalHeartAnimation();
+                startLastPageClosingTypewriter();
+            }
+        }
+
+        function updateMusicButtonsUI(active) {
+            const playBtn = document.getElementById('btn-music-play');
+            const muteBtn = document.getElementById('btn-music-mute');
+            if (playBtn) {
+                if (active && !isMusicMutedByUser) {
+                    playBtn.classList.add('ring-2', 'ring-pink-400/70', 'bg-pink-500/25', 'text-white');
+                } else {
+                    playBtn.classList.remove('ring-2', 'ring-pink-400/70', 'bg-pink-500/25', 'text-white');
+                }
+            }
+            if (muteBtn) {
+                if (isMusicMutedByUser || !active) {
+                    muteBtn.classList.add('ring-2', 'ring-rose-400/60', 'bg-rose-500/20', 'text-white');
+                } else {
+                    muteBtn.classList.remove('ring-2', 'ring-rose-400/60', 'bg-rose-500/20', 'text-white');
+                }
+            }
+        }
+
+        function applyPlaylistTrack(index, shouldPlay) {
+            const audioEl = document.getElementById('bg-music-audio');
+            if (!audioEl) return;
+
+            currentTrackIndex = ((index % BACKGROUND_PLAYLIST.length) + BACKGROUND_PLAYLIST.length) % BACKGROUND_PLAYLIST.length;
+            const trackName = BACKGROUND_PLAYLIST[currentTrackIndex];
+            const candidates = getTrackCandidateUrls(trackName);
+            audioEl.dataset.candidateIdx = '0';
+            audioEl.loop = false;
+            audioEl.muted = isMusicMutedByUser;
+            audioEl.volume = 0.85;
+            audioEl.setAttribute('src', candidates[0]);
+            audioEl.load();
+
+            if (shouldPlay && !isMusicMutedByUser && !musicPausedForVoiceNote && !musicPausedForVideo) {
+                const playPromise = audioEl.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        pendingMusicRetry = false;
+                        updateMusicButtonsUI(true);
+                    }).catch(() => {
+                        pendingMusicRetry = true;
+                        updateMusicButtonsUI(false);
+                    });
+                }
+            }
+        }
+
+        function advanceToNextBackgroundTrack(forcePlay = true) {
+            const nextIndex = (currentTrackIndex + 1) % BACKGROUND_PLAYLIST.length;
+            applyPlaylistTrack(nextIndex, forcePlay);
+        }
+
+        function startBackgroundMusic() {
+            isMusicMutedByUser = false;
+            isMusicActive = true;
+            musicPausedForVideo = false;
+            musicPausedForVoiceNote = false;
+            updateMusicButtonsUI(true);
+
+            const audioEl = document.getElementById('bg-music-audio');
+            if (!audioEl) return;
+
+            if (!audioEl.getAttribute('src')) {
+                applyPlaylistTrack(currentTrackIndex, false);
+            }
+            audioEl.loop = false;
+            audioEl.muted = false;
+            audioEl.volume = 0.85;
+
+            if (audioEl.readyState === 0) {
+                audioEl.load();
+            }
+
+            const playPromise = audioEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    pendingMusicRetry = false;
+                    updateMusicButtonsUI(true);
+                }).catch(() => {
+                    pendingMusicRetry = true;
+                    updateMusicButtonsUI(false);
+                });
+            }
+        }
+
+        function ensureBackgroundMusicPlaying() {
+            if (!isMusicActive || isMusicMutedByUser || musicPausedForVideo || musicPausedForVoiceNote || currentPage <= 1) return;
+            const audioEl = document.getElementById('bg-music-audio');
+            if (!audioEl) return;
+
+            if (!audioEl.getAttribute('src')) {
+                applyPlaylistTrack(currentTrackIndex, false);
+            }
+            audioEl.loop = false;
+            audioEl.muted = false;
+            if (audioEl.paused) {
+                const p = audioEl.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => {
+                        pendingMusicRetry = false;
+                        updateMusicButtonsUI(true);
+                    }).catch(() => {
+                        pendingMusicRetry = true;
+                    });
+                }
+            }
+        }
+
+        function stopBackgroundMusic() {
+            isMusicActive = false;
+            pendingMusicRetry = false;
+            musicPausedForVideo = false;
+            musicPausedForVoiceNote = false;
+            const audioEl = document.getElementById('bg-music-audio');
+            if (audioEl) {
+                try {
+                    audioEl.pause();
+                    audioEl.currentTime = 0;
+                } catch (e) {}
+            }
+            updateMusicButtonsUI(false);
+        }
+
+        function playBackgroundMusicManual() {
+            pauseAllMemoryVideos();
+            stopVoiceNotePlayback(false);
+            musicPausedForVideo = false;
+            musicPausedForVoiceNote = false;
+            const audioEl = document.getElementById('bg-music-audio');
+            isMusicMutedByUser = false;
+            isMusicActive = true;
+            pendingMusicRetry = false;
+            if (audioEl) {
+                if (!audioEl.getAttribute('src')) {
+                    applyPlaylistTrack(currentTrackIndex, false);
+                }
+                audioEl.loop = false;
+                audioEl.muted = false;
+                if (audioEl.readyState === 0) {
+                    audioEl.load();
+                }
+            }
+            startBackgroundMusic();
+            const trackLabel = BACKGROUND_PLAYLIST[currentTrackIndex].replace(/\(MP3_320K\)\.mp3$/i, '');
+            showToast(`Reproduciendo (${currentTrackIndex + 1}/3): ${trackLabel}`);
+        }
+
+        function muteBackgroundMusicManual() {
+            isMusicMutedByUser = true;
+            isMusicActive = false;
+            pendingMusicRetry = false;
+            musicPausedForVideo = false;
+            musicPausedForVoiceNote = false;
+            const audioEl = document.getElementById('bg-music-audio');
+            if (audioEl) {
+                try {
+                    audioEl.muted = true;
+                    audioEl.pause();
+                } catch (e) {}
+            }
+            updateMusicButtonsUI(false);
+            showToast('Música silenciada');
+        }
+
+        function initBackgroundMusicGuards() {
+            updateMusicButtonsUI(false);
+            const audioEl = document.getElementById('bg-music-audio');
+            if (audioEl) {
+                applyPlaylistTrack(0, false);
+                audioEl.addEventListener('play', () => {
+                    if (!isMusicMutedByUser) {
+                        isMusicActive = true;
+                        pendingMusicRetry = false;
+                        updateMusicButtonsUI(true);
+                    }
+                });
+                audioEl.addEventListener('ended', () => {
+                    if (isMusicActive && !isMusicMutedByUser && !musicPausedForVideo && !musicPausedForVoiceNote) {
+                        advanceToNextBackgroundTrack(true);
+                    }
+                });
+                audioEl.addEventListener('pause', () => {
+                    if (isMusicActive && !isMusicMutedByUser && !musicPausedForVideo && !musicPausedForVoiceNote && currentPage > 1) {
+                        setTimeout(() => ensureBackgroundMusicPlaying(), 140);
+                    }
+                });
+                audioEl.addEventListener('error', () => {
+                    const trackName = BACKGROUND_PLAYLIST[currentTrackIndex];
+                    const candidates = getTrackCandidateUrls(trackName);
+                    const nextCandidateIdx = Number(audioEl.dataset.candidateIdx || '0') + 1;
+                    if (nextCandidateIdx < candidates.length) {
+                        audioEl.dataset.candidateIdx = String(nextCandidateIdx);
+                        audioEl.setAttribute('src', candidates[nextCandidateIdx]);
+                        audioEl.load();
+                        if (isMusicActive && !isMusicMutedByUser && !musicPausedForVoiceNote && !musicPausedForVideo) {
+                            audioEl.play().catch(() => {
+                                pendingMusicRetry = true;
+                            });
+                        }
+                        return;
+                    }
+                    if (isMusicActive && !isMusicMutedByUser && currentPage > 1) {
+                        advanceToNextBackgroundTrack(true);
+                    }
+                });
+            }
+
+            const retryOnInteraction = () => {
+                if (isMusicActive && !isMusicMutedByUser && !musicPausedForVideo && !musicPausedForVoiceNote && currentPage > 1 && (pendingMusicRetry || (audioEl && audioEl.paused))) {
+                    ensureBackgroundMusicPlaying();
+                }
+            };
+            document.addEventListener('pointerdown', retryOnInteraction, { passive: true });
+            document.addEventListener('keydown', retryOnInteraction, { passive: true });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && isMusicActive && !isMusicMutedByUser && !musicPausedForVideo && !musicPausedForVoiceNote && currentPage > 1) {
+                    ensureBackgroundMusicPlaying();
+                }
+            });
+        }
+
+        /* =========================================================
+           NOTA DE VOZ FINAL EN GITHUB (PÁGINA 8)
+           ========================================================= */
+        const WAVEFORM_HEIGHTS = [
+            28, 52, 76, 44, 90, 65, 38, 84, 96, 58, 42, 78, 88, 50, 34, 72,
+            92, 60, 46, 82, 68, 40, 74, 54, 86, 48, 36, 66, 50, 30
+        ];
+
+        function formatSecondsToWaTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return '0:00';
+            const total = Math.floor(sec);
+            const mins = Math.floor(total / 60);
+            const rem = total % 60;
+            return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+        }
+
+        function renderWhatsAppWaveform() {
+            const track = document.getElementById('wa-waveform-track');
+            if (!track) return;
+            track.innerHTML = WAVEFORM_HEIGHTS.map((h, idx) =>
+                `<span class="wa-wave-bar" data-wave-idx="${idx}" style="height:${h}%;"></span>`
+            ).join('');
+        }
+
+        function updateWaveformProgress(progressRatio) {
+            const bars = document.querySelectorAll('#wa-waveform-track .wa-wave-bar');
+            const clamped = Math.max(0, Math.min(1, progressRatio || 0));
+            const activeCount = Math.round(clamped * bars.length);
+            bars.forEach((bar, idx) => {
+                if (idx < activeCount) {
+                    bar.classList.add('active');
+                } else {
+                    bar.classList.remove('active');
+                }
+            });
+        }
+
+        function updateVoicePlayerUI(isPlaying) {
+            const iconEl = document.getElementById('voice-toggle-icon');
+            const timeEl = document.getElementById('voice-time-label');
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            if (voiceAudio && timeEl) {
+                const current = voiceAudio.currentTime || 0;
+                const duration = Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0 ? voiceAudio.duration : 0;
+                if (isPlaying || current > 0) {
+                    timeEl.textContent = formatSecondsToWaTime(current);
+                } else if (duration > 0) {
+                    timeEl.textContent = formatSecondsToWaTime(duration);
+                } else {
+                    timeEl.textContent = '0:00';
+                }
+                updateWaveformProgress(duration > 0 ? current / duration : 0);
+            }
+        }
+
+        function stopVoiceNotePlayback(resetTime = false) {
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+            if (!voiceAudio) return;
+            try {
+                if (!voiceAudio.paused) {
+                    voiceAudio.pause();
+                }
+                if (resetTime) {
+                    voiceAudio.currentTime = 0;
+                }
+            } catch (e) {}
+            updateVoicePlayerUI(false);
+        }
+
+        function probeVoiceNoteCandidates() {
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+            const statusEl = document.getElementById('voice-status-note');
+            if (!voiceAudio) return;
+
+            const urls = [];
+            VOICE_NOTE_CANDIDATES.forEach((name) => {
+                urls.push(name);
+                urls.push(`./${name}`);
+                urls.push(encodeURIComponent(name));
+                urls.push(`./${encodeURIComponent(name)}`);
+            });
+
+            let idx = 0;
+            function tryNext() {
+                if (idx >= urls.length) {
+                    voiceNoteLoaded = false;
+                    if (statusEl) {
+                        statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
+                    }
+                    return;
+                }
+                voiceAudio.src = urls[idx++];
+                voiceAudio.load();
+            }
+
+            voiceAudio.addEventListener('loadedmetadata', () => {
+                voiceNoteLoaded = true;
+                updateVoicePlayerUI(!voiceAudio.paused);
+            });
+
+            voiceAudio.addEventListener('error', () => {
+                tryNext();
+            });
+
+            voiceAudio.addEventListener('timeupdate', () => {
+                updateVoicePlayerUI(!voiceAudio.paused);
+            });
+
+            voiceAudio.addEventListener('play', () => {
+                pauseAllMemoryVideos();
+                musicPausedForVideo = false;
+                const bgAudio = document.getElementById('bg-music-audio');
+                if (bgAudio && !bgAudio.paused) {
+                    musicPausedForVoiceNote = true;
+                    try {
+                        bgAudio.pause();
+                    } catch (e) {}
+                    updateMusicButtonsUI(false);
+                }
+                updateVoicePlayerUI(true);
+            });
+
+            const resumeBgIfNeeded = () => {
+                updateVoicePlayerUI(false);
+                if (musicPausedForVoiceNote) {
+                    musicPausedForVoiceNote = false;
+                    if (isMusicActive && !isMusicMutedByUser && currentPage > 1) {
+                        ensureBackgroundMusicPlaying();
+                    }
+                }
+            };
+
+            voiceAudio.addEventListener('pause', resumeBgIfNeeded);
+            voiceAudio.addEventListener('ended', () => {
+                voiceAudio.currentTime = 0;
+                resumeBgIfNeeded();
+            });
+
+            tryNext();
+        }
+
+        function toggleVoiceNotePlayback() {
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+            const statusEl = document.getElementById('voice-status-note');
+            if (!voiceAudio) return;
+
+            if (!voiceAudio.paused) {
+                voiceAudio.pause();
+                return;
+            }
+
+            if (!voiceAudio.getAttribute('src')) {
+                if (statusEl) statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
+                showToast('Sube 16-12-2026 19.51.m4a a tu repositorio de GitHub');
+                return;
+            }
+
+            const p = voiceAudio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    if (statusEl) statusEl.textContent = 'Reproduciendo nota de voz...';
+                }).catch(() => {
+                    if (statusEl) statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
+                    showToast('Sube 16-12-2026 19.51.m4a a tu repositorio de GitHub');
+                });
+            }
+        }
+
+        function handleWaveformSeek(event) {
+            const track = document.getElementById('wa-waveform-track');
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+            if (!track || !voiceAudio) return;
+            if (!Number.isFinite(voiceAudio.duration) || voiceAudio.duration <= 0) return;
+
+            const rect = track.getBoundingClientRect();
+            if (rect.width <= 0) return;
+            const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            voiceAudio.currentTime = ratio * voiceAudio.duration;
+            updateVoicePlayerUI(!voiceAudio.paused);
+        }
+
+        function handleStart() {
+            isJourneyLocked = true;
+            if (!isMusicMutedByUser) {
+                startBackgroundMusic();
+            }
+            try {
+                history.pushState({ lockedJourney: true }, '', window.location.href);
+            } catch (e) {}
+            enterFullscreenMode();
+
+            const revealHeader = document.getElementById('intro-reveal-header');
+            if (revealHeader) {
+                revealHeader.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    revealHeader.classList.remove('opacity-0', 'translate-y-3');
+                    revealHeader.classList.add('opacity-100', 'translate-y-0');
+                });
+            }
+
+            setTimeout(() => {
+                if (isJourneyLocked && currentPage === 1) {
+                    enterFullscreenMode();
+                    navigateTo(2);
+                }
+            }, 950);
+        }
+
+        function handleNext() {
+            if (currentPage < TOTAL_PAGES) {
+                navigateTo(currentPage + 1);
+            }
+        }
+
+        function finishAndReturnHome() {
+            isJourneyLocked = false;
+            pauseAllMemoryVideos();
+            stopVoiceNotePlayback(true);
+            stopBackgroundMusic();
+            stopFinalHeartAnimation();
+            const revealHeader = document.getElementById('intro-reveal-header');
+            if (revealHeader) {
+                revealHeader.classList.add('hidden', 'opacity-0', 'translate-y-3');
+                revealHeader.classList.remove('opacity-100', 'translate-y-0');
+            }
+            navigateTo(1);
+            exitFullscreenMode();
+        }
+
+        window.handleStart = handleStart;
+        window.handleNext = handleNext;
+        window.navigateTo = navigateTo;
+        window.finishAndReturnHome = finishAndReturnHome;
+        window.openLetterDetail = openLetterDetail;
+        window.closeLetterDetail = closeLetterDetail;
+        window.openHeartDetail = openHeartDetail;
+        window.closeHeartDetail = closeHeartDetail;
+        window.playBackgroundMusicManual = playBackgroundMusicManual;
+        window.muteBackgroundMusicManual = muteBackgroundMusicManual;
+        window.handleMemoryVideoPlay = handleMemoryVideoPlay;
+        window.handleMemoryVideoStopOrPause = handleMemoryVideoStopOrPause;
+        window.handleMemoryVideoError = handleMemoryVideoError;
+        window.toggleVoiceNotePlayback = toggleVoiceNotePlayback;
+        window.handleWaveformSeek = handleWaveformSeek;
+
+        window.onload = function () {
+            initParticles();
+            initFloatingFarewellFigures();
+            initJourneyLockGuards();
+            updateFullscreenButtonVisibility();
+            initBackgroundMusicGuards();
+            renderWhatsAppWaveform();
+            probeVoiceNoteCandidates();
+            renderSevenMemoriesWithVideos();
+            renderLettersGrid();
+            renderHeartsScreen();
+            updateUIState();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        };
+    </script>
+</body>
+</html>
